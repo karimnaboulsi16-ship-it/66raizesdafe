@@ -1,0 +1,6 @@
+{
+  "name": "Raízes da Fé — Guia Bíblico",
+  "description": "5 razões pelas quais este guia de 66 páginas está transformando a maneira como milhares de cristãos leem as Escrituras.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
