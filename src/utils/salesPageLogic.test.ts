@@ -12,7 +12,6 @@ import {
   validateAccessForm,
 } from './salesPageLogic';
 import { BONUSES, FAQ_ITEMS, OFFER_PLANS, SAMPLE_BOOKS, SIX_LAYERS } from './offerPageData';
-import { resetIcDebounceForTest, trackMetaInitiateCheckout } from './metaPixel';
 
 test('REASONS_DATA contains all 5 editorial sections with Portuguese titles and image paths', () => {
   assert.equal(REASONS_DATA.length, 5);
@@ -94,29 +93,4 @@ test('validateAccessForm rejects empty or invalid inputs and accepts valid data'
   const valid = validateAccessForm({ fullName: 'Maria Silva', email: 'maria@exemplo.com' });
   assert.equal(valid.isValid, true);
   assert.deepEqual(valid.errors, {});
-});
-
-test('trackMetaInitiateCheckout generates eventId and enforces 1000ms click debounce', () => {
-  resetIcDebounceForTest();
-  const first = trackMetaInitiateCheckout(
-    { planId: 'complete', planName: 'Oferta Completa com Bônus', value: 37 },
-    5000,
-  );
-  assert.equal(first.fired, true);
-  assert.ok(first.eventId && first.eventId.startsWith('ic_'));
-
-  const burst = trackMetaInitiateCheckout(
-    { planId: 'complete', planName: 'Oferta Completa com Bônus', value: 37 },
-    5500,
-  );
-  assert.equal(burst.fired, false);
-  assert.equal(burst.eventId, undefined);
-
-  const afterCooldown = trackMetaInitiateCheckout(
-    { planId: 'simple', planName: 'Oferta Simples', value: 27 },
-    6100,
-  );
-  assert.equal(afterCooldown.fired, true);
-  assert.notEqual(afterCooldown.eventId, first.eventId);
-  resetIcDebounceForTest();
 });

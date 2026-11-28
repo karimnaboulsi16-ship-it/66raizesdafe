@@ -34,7 +34,6 @@ import {
   formatCountdown,
   formatOfferDate,
 } from '../utils/salesPageLogic';
-import { trackMetaInitiateCheckout } from '../utils/metaPixel';
 import { ModalMode, OfferCheckoutModal } from './OfferCheckoutModal';
 import { ResilientImage } from './ResilientImage';
 import { SampleBookCard } from './SampleBookCard';
@@ -79,14 +78,9 @@ export function OfferSalesPage({ onBackToAdvertorial }: OfferSalesPageProps) {
     searchString,
   );
 
-  const handleCheckoutTrack = (plan: 'complete' | 'simple') => {
-    const selectedPlan = OFFER_PLANS[plan];
-    trackMetaInitiateCheckout({
-      planId: plan,
-      planName: selectedPlan.name,
-      value: plan === 'complete' ? 37 : 27,
-      currency: 'BRL',
-    });
+  const handleCheckoutTrack = () => {
+    const lt = (window as Window & { LowTrack?: { trackIC?: () => void } }).LowTrack;
+    lt?.trackIC?.();
   };
 
   const renderHighlightIcon = (icon: string) => {
@@ -529,7 +523,7 @@ export function OfferSalesPage({ onBackToAdvertorial }: OfferSalesPageProps) {
                   href={completeCheckoutUrl}
                   target="_blank"
                   rel="noopener"
-                  onClick={() => handleCheckoutTrack('complete')}
+                  onClick={handleCheckoutTrack}
                   className="inline-flex w-full cursor-pointer items-center justify-center rounded-full bg-gradient-to-b from-[#e4ba5d] to-[#d09b38] px-5 py-3.5 text-[15px] font-bold text-[#121f36] shadow-sm transition-transform duration-150 hover:scale-[1.01] hover:brightness-95"
                 >
                   Quero a oferta completa →
@@ -590,7 +584,7 @@ export function OfferSalesPage({ onBackToAdvertorial }: OfferSalesPageProps) {
                   href={simpleCheckoutUrl}
                   target="_blank"
                   rel="noopener"
-                  onClick={() => handleCheckoutTrack('simple')}
+                  onClick={handleCheckoutTrack}
                   className="inline-flex w-full cursor-pointer items-center justify-center rounded-full border border-[#3f584a] bg-white px-5 py-3.5 text-[15px] font-bold text-[#121f36] transition-colors hover:bg-[#f4f7f5]"
                 >
                   Quero a oferta simples →

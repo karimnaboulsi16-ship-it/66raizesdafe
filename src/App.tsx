@@ -1,7 +1,6 @@
 import { Suspense, lazy, useEffect, useState } from 'react';
 import { ReasonSection } from './components/ReasonSection';
 import { SaleSection } from './components/SaleSection';
-import { ensureMetaFbqReady } from './utils/metaPixel';
 import { REASONS_DATA } from './utils/salesPageLogic';
 
 const loadOfferSalesPage = () => import('./components/OfferSalesPage');
@@ -26,15 +25,6 @@ export default function App() {
     };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
-  }, []);
-
-  useEffect(() => {
-    const fallbackTimer = window.setTimeout(() => {
-      if (typeof (window as Window & { fbq?: unknown }).fbq !== 'function') {
-        ensureMetaFbqReady(true);
-      }
-    }, 2500);
-    return () => window.clearTimeout(fallbackTimer);
   }, []);
 
   useEffect(() => {
