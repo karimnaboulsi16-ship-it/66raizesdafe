@@ -4,6 +4,7 @@ import {
   OFFER_BASE_URL,
   OFFER_FEATURES,
   REASONS_DATA,
+  buildExternalCheckoutUrl,
   buildHotmartCheckoutUrl,
   buildOfferUrl,
   formatCountdown,
@@ -51,6 +52,18 @@ test('buildHotmartCheckoutUrl builds checkout URL with off code and utm params',
   assert.equal(parsed.searchParams.get('off'), '9hwbgtr5');
   assert.equal(parsed.searchParams.get('checkoutMode'), '10');
   assert.equal(parsed.searchParams.get('utm_source'), 'ig');
+});
+
+test('buildExternalCheckoutUrl forwards utm and fbclid params and skips internal vista param', () => {
+  const url = buildExternalCheckoutUrl(
+    'https://pay.wiapy.com/G-CKgJIMq2',
+    '?vista=oferta&utm_source=meta&fbclid=IwAR123',
+  );
+  const parsed = new URL(url);
+  assert.equal(parsed.origin + parsed.pathname, 'https://pay.wiapy.com/G-CKgJIMq2');
+  assert.equal(parsed.searchParams.get('utm_source'), 'meta');
+  assert.equal(parsed.searchParams.get('fbclid'), 'IwAR123');
+  assert.equal(parsed.searchParams.get('vista'), null);
 });
 
 test('formatOfferDate and formatCountdown format dates and timer digits cleanly', () => {

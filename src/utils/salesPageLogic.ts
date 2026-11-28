@@ -131,6 +131,22 @@ export function buildHotmartCheckoutUrl(offCode: string, searchString: string): 
   return target.toString();
 }
 
+export function buildExternalCheckoutUrl(baseUrl: string, searchString: string): string {
+  const target = new URL(baseUrl);
+  const incoming = new URLSearchParams(
+    searchString.startsWith('?') ? searchString.slice(1) : searchString,
+  );
+
+  incoming.forEach((value, key) => {
+    if (key === 'vista') return;
+    if (value && value !== 'null' && value !== 'undefined' && !target.searchParams.has(key)) {
+      target.searchParams.set(key, value);
+    }
+  });
+
+  return target.toString();
+}
+
 export function formatOfferDate(date: Date): string {
   const day = String(date.getDate()).padStart(2, '0');
   const month = String(date.getMonth() + 1).padStart(2, '0');
