@@ -15,6 +15,10 @@ export function ReasonSection({ reason }: ReasonSectionProps) {
         <ResilientImage
           src={reason.imageSrc}
           alt={reason.imageAlt}
+          loading={reason.id === 1 ? 'eager' : 'lazy'}
+          fetchPriority={reason.id === 1 ? 'high' : 'auto'}
+          width={700}
+          height={700}
           className="block aspect-square w-full object-cover"
         />
       </div>

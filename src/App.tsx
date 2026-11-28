@@ -1,8 +1,12 @@
-import { useEffect, useState } from 'react';
-import { OfferSalesPage } from './components/OfferSalesPage';
+import { Suspense, lazy, useEffect, useState } from 'react';
 import { ReasonSection } from './components/ReasonSection';
 import { SaleSection } from './components/SaleSection';
 import { REASONS_DATA } from './utils/salesPageLogic';
+
+const loadOfferSalesPage = () => import('./components/OfferSalesPage');
+const OfferSalesPage = lazy(() =>
+  loadOfferSalesPage().then((module) => ({ default: module.OfferSalesPage })),
+);
 
 type PageView = 'advertorial' | 'offer';
 
@@ -30,6 +34,24 @@ export default function App() {
         : '5 razões para estudar a Bíblia com Raízes da Fé';
   }, [view]);
 
+  useEffect(() => {
+    if (view !== 'advertorial') return;
+    const w = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    if (typeof w.requestIdleCallback === 'function') {
+      const id = w.requestIdleCallback(() => {
+        void loadOfferSalesPage();
+      }, { timeout: 1500 });
+      return () => w.cancelIdleCallback?.(id);
+    }
+    const timer = window.setTimeout(() => {
+      void loadOfferSalesPage();
+    }, 900);
+    return () => window.clearTimeout(timer);
+  }, [view]);
+
   const navigateTo = (nextView: PageView) => {
     setView(nextView);
     const url = new URL(window.location.href);
@@ -43,7 +65,11 @@ export default function App() {
   };
 
   if (view === 'offer') {
-    return <OfferSalesPage onBackToAdvertorial={() => navigateTo('advertorial')} />;
+    return (
+      <Suspense fallback={<div className="min-h-screen bg-[#f4f7f5]" />}>
+        <OfferSalesPage onBackToAdvertorial={() => navigateTo('advertorial')} />
+      </Suspense>
+    );
   }
 
   return (
@@ -65,7 +91,10 @@ export default function App() {
           <ReasonSection key={reason.id} reason={reason} />
         ))}
 
-        <SaleSection onOpenAccessModal={() => navigateTo('offer')} />
+        <SaleSection
+          onOpenAccessModal={() => navigateTo('offer')}
+          onPreloadOffer={() => void loadOfferSalesPage()}
+        />
       </main>
 
       <footer className="px-5 pt-[16px] pb-[26px] text-center text-[12px] font-medium text-[#64748b]">

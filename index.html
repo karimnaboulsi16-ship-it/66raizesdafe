@@ -17,10 +17,39 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="dns-prefetch" href="https://lowtrack.com.br" />
+    <link rel="dns-prefetch" href="https://pay.wiapy.com" />
+    <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Montserrat:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap"
+    />
     <link
       href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Montserrat:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap"
       rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
     />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Montserrat:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
+    <script>
+      (function () {
+        var isOffer = location.search.indexOf('vista=oferta') !== -1;
+        var lcpPreload = document.createElement('link');
+        lcpPreload.rel = 'preload';
+        lcpPreload.as = 'image';
+        lcpPreload.type = 'image/webp';
+        lcpPreload.fetchPriority = 'high';
+        lcpPreload.href = isOffer
+          ? '/src/assets/images/offer_hero_bundle_pt.webp'
+          : '/src/assets/images/book_hand_closed_pt.webp';
+        document.head.appendChild(lcpPreload);
+      })();
+    </script>
     <script>
       if (!window.__lowtrackPixelInjected && !document.querySelector('script[src*="lowtrack.com.br/pixel.js"]')) {
         window.__lowtrackPixelInjected = true;

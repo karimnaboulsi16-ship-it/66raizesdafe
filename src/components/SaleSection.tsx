@@ -3,9 +3,10 @@ import { ResilientImage } from './ResilientImage';
 
 interface SaleSectionProps {
   onOpenAccessModal: () => void;
+  onPreloadOffer?: () => void;
 }
 
-export function SaleSection({ onOpenAccessModal }: SaleSectionProps) {
+export function SaleSection({ onOpenAccessModal, onPreloadOffer }: SaleSectionProps) {
   return (
     <section
       aria-labelledby="sale-heading"
@@ -32,6 +33,8 @@ export function SaleSection({ onOpenAccessModal }: SaleSectionProps) {
         <ResilientImage
           src={OFFER_COVER_IMAGE.src}
           alt={OFFER_COVER_IMAGE.alt}
+          width={720}
+          height={720}
           className="mx-auto block aspect-square w-full max-w-[400px] object-contain brightness-[1.06] contrast-[1.06]"
         />
       </div>
@@ -63,6 +66,9 @@ export function SaleSection({ onOpenAccessModal }: SaleSectionProps) {
       <button
         type="button"
         onClick={onOpenAccessModal}
+        onMouseEnter={onPreloadOffer}
+        onFocus={onPreloadOffer}
+        onTouchStart={onPreloadOffer}
         className="block w-full cursor-pointer rounded-[4px] bg-[#0f6b36] px-[18px] py-[15px] text-center text-[16px] font-bold leading-[1.5] text-[#f8fafc] transition-colors duration-150 hover:bg-[#0c562b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0f6b36] md:text-[17px]"
       >
         QUERO ACESSAR AS 66 RAÍZES AGORA

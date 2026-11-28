@@ -67,22 +67,22 @@ export interface OfferPlan {
 }
 
 export const OFFER_HERO_IMAGE = {
-  src: '/src/assets/images/offer_hero_bundle_pt_v2_1795751736920.jpg',
+  src: '/src/assets/images/offer_hero_bundle_pt.webp',
   alt: 'Mockup do e-book Raízes da Fé — A Jornada das 66 Raízes',
 };
 
 export const OFFER_BUNDLE_COMPLETE_IMAGE = {
-  src: '/src/assets/images/offer_bundle_complete_pt_v3_1795751755723.jpg',
+  src: '/src/assets/images/offer_bundle_complete_pt.webp',
   alt: 'Oferta Completa: e-book Raízes da Fé com os 3 bônus',
 };
 
 export const OFFER_SIMPLE_BOOK_IMAGE = {
-  src: '/src/assets/images/book_cover_isolated_pt_1795751681252.jpg',
+  src: '/src/assets/images/book_cover_isolated_pt.webp',
   alt: 'Oferta Simples: e-book Raízes da Fé',
 };
 
 export const OFFER_GUARANTEE_SEAL_IMAGE = {
-  src: '/src/assets/images/offer_guarantee_seal_1795750602237.jpg',
+  src: '/src/assets/images/offer_guarantee_seal.webp',
   alt: 'Selo de garantia incondicional de 30 dias',
 };
 
@@ -370,7 +370,7 @@ export const BONUSES: BonusItem[] = [
     description:
       'Passo a passo para líderes de célula, EBD e grupos usarem as 66 Raízes em encontros semanais, com perguntas prontas para gerar discussão.',
     originalPrice: 'R$ 47',
-    imageSrc: '/src/assets/images/offer_bonus_grupo_pt_1795751682743.jpg',
+    imageSrc: '/src/assets/images/offer_bonus_grupo_pt.webp',
     imageAlt: 'Capa do Bônus #1: Guia de Estudo em Grupo',
   },
   {
@@ -380,7 +380,7 @@ export const BONUSES: BonusItem[] = [
     description:
       'Respostas claras e diretas para as perguntas que mais geram dúvidas entre cristãos, sem jargão teológico.',
     originalPrice: 'R$ 47',
-    imageSrc: '/src/assets/images/offer_bonus_preguntas_pt_1795751683552.jpg',
+    imageSrc: '/src/assets/images/offer_bonus_preguntas_pt.webp',
     imageAlt: 'Capa do Bônus #2: Manual das Perguntas Difíceis da Fé',
   },
   {
@@ -390,7 +390,7 @@ export const BONUSES: BonusItem[] = [
     description:
       'Um método simples para transformar cada "raiz" aprendida em uma prática concreta para o seu dia a dia.',
     originalPrice: 'R$ 47',
-    imageSrc: '/src/assets/images/book_cover_isolated_pt_1795751681252.jpg',
+    imageSrc: '/src/assets/images/book_cover_isolated_pt.webp',
     imageAlt: 'Capa do Bônus #3: Guia de Aplicação Diária das Escrituras',
   },
 ];

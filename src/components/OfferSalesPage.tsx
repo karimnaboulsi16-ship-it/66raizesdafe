@@ -116,6 +116,10 @@ export function OfferSalesPage({ onBackToAdvertorial }: OfferSalesPageProps) {
             <ResilientImage
               src={OFFER_HERO_IMAGE.src}
               alt={OFFER_HERO_IMAGE.alt}
+              loading="eager"
+              fetchPriority="high"
+              width={800}
+              height={597}
               className="mx-auto block aspect-square w-full max-w-[420px] rounded-[12px] object-contain mix-blend-multiply"
             />
           </div>
@@ -401,6 +405,8 @@ export function OfferSalesPage({ onBackToAdvertorial }: OfferSalesPageProps) {
                   <ResilientImage
                     src={bonus.imageSrc}
                     alt={bonus.imageAlt}
+                    width={440}
+                    height={580}
                     className="h-full w-full object-contain"
                   />
                 </div>
@@ -459,6 +465,8 @@ export function OfferSalesPage({ onBackToAdvertorial }: OfferSalesPageProps) {
                 <ResilientImage
                   src={OFFER_BUNDLE_COMPLETE_IMAGE.src}
                   alt={OFFER_BUNDLE_COMPLETE_IMAGE.alt}
+                  width={720}
+                  height={538}
                   className="h-full w-full object-contain brightness-[1.04] contrast-[1.04]"
                 />
               </div>
@@ -517,6 +525,8 @@ export function OfferSalesPage({ onBackToAdvertorial }: OfferSalesPageProps) {
                 <ResilientImage
                   src={OFFER_SIMPLE_BOOK_IMAGE.src}
                   alt={OFFER_SIMPLE_BOOK_IMAGE.alt}
+                  width={720}
+                  height={720}
                   className="h-full w-full object-contain brightness-[1.06] contrast-[1.06]"
                 />
               </div>
@@ -576,6 +586,8 @@ export function OfferSalesPage({ onBackToAdvertorial }: OfferSalesPageProps) {
             <ResilientImage
               src={OFFER_GUARANTEE_SEAL_IMAGE.src}
               alt={OFFER_GUARANTEE_SEAL_IMAGE.alt}
+              width={320}
+              height={320}
               className="h-full w-full object-contain brightness-[1.04] contrast-[1.04]"
             />
           </div>
